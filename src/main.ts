@@ -1,3 +1,7 @@
+// Must be the very first import: load .env before any other module is evaluated.
+// Controllers built with multer-s3 read process.env at decorator-evaluation time,
+// which happens before ConfigModule.forRoot() has a chance to run.
+import 'dotenv/config';
 import { Logger, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
